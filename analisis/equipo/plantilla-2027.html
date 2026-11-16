@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="author" content="Alejandro Mena"><meta name="copyright" content="© 2026 Alejandro Mena">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Core &amp; 5 Signings — Silas Vance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #0B0F0C; }
+
+#lsc-roster-2027 {
+  --green: #3DDC5A;
+  --black: #111111;
+  --bone: #F5F1E9;
+  --bg: #0B0F0C;
+  --panel: #131A14;
+  --panel-2: #171F19;
+  --line: #263029;
+  --grey: #8B948D;
+
+  background: var(--bg);
+  color: var(--bone);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#lsc-roster-2027 * { box-sizing: border-box; }
+
+#lsc-roster-2027 h1, #lsc-roster-2027 h2, #lsc-roster-2027 h3 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+#lsc-roster-2027 .mono { font-family: 'IBM Plex Mono', monospace; }
+
+/* ---------- lang toggle ---------- */
+#lsc-roster-2027 [data-lang] { display: none; }
+#lsc-roster-2027.lang-es [data-lang="es"] { display: block; }
+#lsc-roster-2027.lang-en [data-lang="en"] { display: block; }
+#lsc-roster-2027.lang-es span[data-lang="es"] { display: inline; }
+#lsc-roster-2027.lang-en span[data-lang="en"] { display: inline; }
+
+#lsc-roster-2027 .lang-toggle {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11,15,12,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  gap: 10px;
+}
+#lsc-roster-2027 .lang-toggle .back {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--grey);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color .2s ease;
+}
+#lsc-roster-2027 .lang-toggle .back:hover { color: var(--green); }
+#lsc-roster-2027 .lang-toggle .btns { display: flex; align-items: center; gap: 10px; }
+#lsc-roster-2027 .lang-toggle .btns > span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--grey);
+  letter-spacing: 0.08em;
+}
+#lsc-roster-2027 .lang-toggle button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--bone);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all .2s ease;
+  letter-spacing: 0.06em;
+}
+#lsc-roster-2027 .lang-toggle button.active {
+  background: var(--green);
+  color: var(--black);
+  border-color: var(--green);
+  font-weight: 600;
+}
+
+/* ---------- hero ---------- */
+#lsc-roster-2027 .hero {
+  padding: 64px 24px 40px;
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+#lsc-roster-2027 .hero .eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--green);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+#lsc-roster-2027 .hero h1 {
+  font-size: clamp(32px, 6vw, 58px);
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+#lsc-roster-2027 .hero h1 .accent { color: var(--green); }
+#lsc-roster-2027 .hero p.sub {
+  color: var(--grey);
+  font-size: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* scoreboard row */
+#lsc-roster-2027 .scoreboard-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 980px;
+  margin: 36px auto 0;
+  padding: 0 24px;
+}
+#lsc-roster-2027 .score-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 14px;
+  text-align: center;
+}
+#lsc-roster-2027 .score-card .res {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+#lsc-roster-2027 .score-card .res.win { background: rgba(61,220,90,0.14); color: var(--green); }
+#lsc-roster-2027 .score-card .res.loss { background: rgba(245,241,233,0.08); color: var(--bone); }
+#lsc-roster-2027 .score-card .opp { font-size: 13px; color: var(--grey); margin-bottom: 6px; }
+#lsc-roster-2027 .score-card .sc { font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 600; }
+#lsc-roster-2027 .score-card .sc.g { color: var(--green); }
+
+/* in-one-line summary */
+#lsc-roster-2027 .summary {
+  max-width: 760px;
+  margin: 36px auto 0;
+  padding: 0 24px;
+}
+#lsc-roster-2027 .summary .inner {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 20px 24px;
+  text-align: left;
+}
+#lsc-roster-2027 .summary .lbl {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+#lsc-roster-2027 .summary p { margin: 0; font-size: 17px; color: var(--bone); }
+#lsc-roster-2027 .summary .form-row {
+  display: flex; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--grey); letter-spacing: .06em;
+}
+
+/* recent form dots */
+#lsc-roster-2027 .form-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+#lsc-roster-2027 .form-dot.w { background: var(--green); color: var(--black); }
+#lsc-roster-2027 .form-dot.l { background: var(--black); color: var(--bone); border: 1px solid var(--line); }
+
+/* stat ticker */
+#lsc-roster-2027 .ticker {
+  display: flex;
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 44px 0;
+  background: var(--panel);
+}
+#lsc-roster-2027 .ticker::-webkit-scrollbar { display: none; }
+#lsc-roster-2027 .tick {
+  flex: 1 0 150px;
+  text-align: center;
+  padding: 20px 12px;
+  border-right: 1px solid var(--line);
+}
+#lsc-roster-2027 .tick:last-child { border-right: none; }
+#lsc-roster-2027 .tick .num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 26px;
+  color: var(--green);
+  font-weight: 600;
+}
+#lsc-roster-2027 .tick .lbl {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  color: var(--grey);
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* content container */
+#lsc-roster-2027 .wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+
+/* moment sections */
+#lsc-roster-2027 .moment {
+  margin: 90px 0;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+#lsc-roster-2027 .moment.reveal { opacity: 1; transform: translateY(0); }
+
+#lsc-roster-2027 .moment-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+#lsc-roster-2027 .moment-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#lsc-roster-2027 .moment-head h2 { font-size: clamp(22px, 4vw, 32px); }
+#lsc-roster-2027 .moment-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--grey);
+  font-size: 12.5px;
+  margin: 8px 0 26px 50px;
+  letter-spacing: 0.04em;
+}
+#lsc-roster-2027 .moment-meta .result-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+#lsc-roster-2027 .moment-meta .result-tag.win { background: rgba(61,220,90,0.15); color: var(--green); }
+#lsc-roster-2027 .moment-meta .result-tag.loss { background: rgba(245,241,233,0.1); color: var(--bone); }
+
+#lsc-roster-2027 .moment-body { margin-left: 50px; }
+#lsc-roster-2027 .moment-body p { color: #D9D4C8; font-size: 16px; margin: 0 0 18px; }
+
+/* match card */
+#lsc-roster-2027 .match-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+#lsc-roster-2027 .match-card .team { font-family: 'Oswald', sans-serif; font-size: 17px; text-transform: uppercase; }
+#lsc-roster-2027 .match-card .score { font-family: 'Oswald', sans-serif; font-size: 34px; font-weight: 700; color: var(--green); white-space: nowrap; }
+#lsc-roster-2027 .match-card .score.l { color: var(--bone); }
+
+/* stat cards grid */
+#lsc-roster-2027 .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+#lsc-roster-2027 .stat-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+#lsc-roster-2027 .stat-card .row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 3px 0; }
+#lsc-roster-2027 .stat-card .row .v { font-family: 'IBM Plex Mono', monospace; color: var(--green); text-align: right; }
+#lsc-roster-2027 .stat-card .row .v.dim { color: var(--grey); }
+#lsc-roster-2027 .stat-card .title { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--grey); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+
+/* callouts */
+#lsc-roster-2027 .callout {
+  border-left: 3px solid var(--green);
+  background: rgba(61,220,90,0.06);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 22px 0;
+}
+#lsc-roster-2027 .callout.alert { border-left-color: var(--bone); background: rgba(245,241,233,0.05); }
+#lsc-roster-2027 .callout .lbl {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+#lsc-roster-2027 .callout.alert .lbl { color: var(--bone); }
+#lsc-roster-2027 .callout p { margin: 0; font-size: 14.5px; color: #D9D4C8; }
+
+/* svg diagram */
+#lsc-roster-2027 .diagram-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 24px 0;
+}
+#lsc-roster-2027 .diagram-wrap svg { width: 100%; height: auto; display: block; }
+#lsc-roster-2027 .diagram-cap {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--grey);
+  text-align: center;
+  margin-top: 10px;
+  letter-spacing: .03em;
+}
+#lsc-roster-2027 .legend {
+  display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--grey);
+  margin-top: 10px; letter-spacing: .04em;
+}
+#lsc-roster-2027 .legend i {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-right: 6px; vertical-align: -1px;
+}
+#lsc-roster-2027 .legend i.lsc { background: var(--green); }
+#lsc-roster-2027 .legend i.ball { background: var(--bone); }
+#lsc-roster-2027 .legend i.opp { background: var(--black); border: 1.5px solid var(--bone); }
+
+/* svg animation: draw runs, fade nodes, grow bars once the moment is revealed */
+#lsc-roster-2027 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+#lsc-roster-2027 .moment.reveal .draw { animation: lscDraw 1.4s ease forwards; animation-delay: .5s; }
+#lsc-roster-2027 .moment.reveal .draw.d2 { animation-delay: 1.3s; }
+#lsc-roster-2027 .moment.reveal .draw.d3 { animation-delay: 2.1s; }
+#lsc-roster-2027 .pop { opacity: 0; transition: opacity .6s ease; }
+#lsc-roster-2027 .moment.reveal .pop { opacity: 1; transition-delay: 1.4s; }
+#lsc-roster-2027 .moment.reveal .pop.p2 { transition-delay: 2.4s; }
+#lsc-roster-2027 .bar { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+#lsc-roster-2027 .moment.reveal .bar { transform: scaleX(1); transition-delay: .5s; }
+#lsc-roster-2027 .moment.reveal .bar.b2 { transition-delay: .8s; }
+#lsc-roster-2027 .moment.reveal .bar.b3 { transition-delay: 1.3s; }
+#lsc-roster-2027 .moment.reveal .bar.b4 { transition-delay: 1.6s; }
+@keyframes lscDraw { to { stroke-dashoffset: 0; } }
+
+/* video section */
+#lsc-roster-2027 .video-section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: 40px 0 0;
+}
+#lsc-roster-2027 .video-section .lbl {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+#lsc-roster-2027 .video-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#lsc-roster-2027 .video-link-slot {
+  background: var(--panel-2);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--grey);
+}
+#lsc-roster-2027 .video-link-slot .platform {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--bone);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* closing quote */
+#lsc-roster-2027 .closing {
+  max-width: 720px;
+  margin: 90px auto 40px;
+  text-align: center;
+  padding: 0 24px;
+}
+#lsc-roster-2027 .closing blockquote {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(22px, 3.4vw, 30px);
+  line-height: 1.3;
+  margin: 0 0 20px;
+  color: var(--bone);
+}
+#lsc-roster-2027 .closing blockquote .accent { color: var(--green); }
+#lsc-roster-2027 .closing .byline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: var(--grey);
+  letter-spacing: 0.06em;
+}
+#lsc-roster-2027 .foot-nav {
+  display: flex; justify-content: center; gap: 24px;
+  padding: 0 24px 30px;
+}
+#lsc-roster-2027 .foot-nav a {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--grey);
+  text-decoration: none; letter-spacing: .06em;
+}
+#lsc-roster-2027 .foot-nav a:hover { color: var(--green); }
+#lsc-roster-2027 .foot {
+  text-align: center;
+  padding: 30px 24px 50px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--grey);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  #lsc-roster-2027 .moment-meta, #lsc-roster-2027 .moment-body { margin-left: 0; }
+  #lsc-roster-2027 .match-card { grid-template-columns: 1fr; }
+  #lsc-roster-2027 .scoreboard-row { grid-template-columns: 1fr; }
+  #lsc-roster-2027 .video-links { grid-template-columns: 1fr; }
+  #lsc-roster-2027 .lang-toggle { padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lsc-roster-2027 .moment { opacity: 1; transform: none; transition: none; }
+  #lsc-roster-2027 .draw { stroke-dashoffset: 0; animation: none !important; }
+  #lsc-roster-2027 .pop { opacity: 1; transition: none; }
+  #lsc-roster-2027 .bar { transform: none; transition: none; }
+}
+
+/* ---------- roster page additions ---------- */
+#lsc-roster-2027 .core-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 22px 0 28px; }
+#lsc-roster-2027 .core-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+#lsc-roster-2027 .core-card .pos { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--black); background: var(--green); border-radius: 4px; padding: 2px 7px; align-self: flex-start; letter-spacing: .06em; font-weight: 600; }
+#lsc-roster-2027 .core-card .nm { font-family: 'Oswald', sans-serif; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; margin-top: 4px; }
+#lsc-roster-2027 .core-card .k { font-family: 'Oswald', sans-serif; font-size: 26px; color: var(--green); font-weight: 600; line-height: 1.1; }
+#lsc-roster-2027 .core-card .kl { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--grey); text-transform: uppercase; letter-spacing: .05em; }
+#lsc-roster-2027 .award { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .08em; color: var(--green); border: 1px solid var(--green); border-radius: 20px; padding: 2px 10px; margin-top: 6px; align-self: flex-start; }
+#lsc-roster-2027 .profiles { display: grid; gap: 12px; margin: 24px 0; }
+#lsc-roster-2027 .profile { display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; background: var(--panel-2); border: 1px dashed rgba(61,220,90,.55); border-radius: 10px; padding: 16px 18px; }
+#lsc-roster-2027 .profile .n { grid-row: span 3; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: var(--black); font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+#lsc-roster-2027 .profile h3 { font-size: 19px; }
+#lsc-roster-2027 .profile p { margin: 0; color: #D9D4C8; font-size: 14.5px; }
+#lsc-roster-2027 .profile .tag { justify-self: start; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: rgba(61,220,90,.14); color: var(--green); margin-top: 6px; }
+#lsc-roster-2027 .profile .tag.cond { background: rgba(245,241,233,.08); color: var(--bone); }
+#lsc-roster-2027 .sources { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--grey); line-height: 1.7; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+#lsc-roster-2027 .sources a { color: var(--grey); }
+#lsc-roster-2027 .sources a:hover { color: var(--green); }
+#lsc-roster-2027 svg text { font-family: 'IBM Plex Mono', monospace; }
+#lsc-roster-2027 svg text.o { font-family: 'Oswald', sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="lsc-roster-2027" class="lang-es">
+
+  <div class="lang-toggle">
+    <a class="back" href="../../index.html#team-tactics">
+      <span data-lang="es">← TEAM TACTICS</span><span data-lang="en">← TEAM TACTICS</span>
+    </a>
+    <div class="btns">
+      <span>LANG</span>
+      <button id="btn-es" class="active" onclick="lscSetLang('es')">ES</button>
+      <button id="btn-en" onclick="lscSetLang('en')">EN</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow" data-lang="es">TEAM TACTICS · PLANTILLA 2027 · OPINIÓN</div>
+    <div class="eyebrow" data-lang="en">TEAM TACTICS · 2027 ROSTER · OPINION</div>
+    <h1 data-lang="es">La <span class="accent">base</span> que mantendría y los <span class="accent">5 fichajes</span> que haría</h1>
+    <h1 data-lang="en">The <span class="accent">core</span> I'd keep and the <span class="accent">5 signings</span> I'd make</h1>
+    <p class="sub" data-lang="es">Lexington jugó sus primeros playoffs. Para dar el siguiente paso no hace falta empezar de cero: hace falta mantener a los diez que sostuvieron el proyecto y completar los huecos que dejó la temporada.</p>
+    <p class="sub" data-lang="en">Lexington played their first playoffs. Taking the next step doesn't mean starting over: it means keeping the ten who carried the project and filling the gaps the season exposed.</p>
+  </section>
+
+  <div class="scoreboard-row">
+    <div class="score-card">
+      <span class="res win"><span data-lang="es">TEMPORADA REGULAR</span><span data-lang="en">REGULAR SEASON</span></span>
+      <div class="opp" data-lang="es">Victorias · Derrotas · Empates</div><div class="opp" data-lang="en">Wins · Losses · Draws</div>
+      <div class="sc g">14-10-6</div>
+    </div>
+    <div class="score-card">
+      <span class="res win"><span data-lang="es">CONFERENCIA OESTE</span><span data-lang="en">WESTERN CONFERENCE</span></span>
+      <div class="opp" data-lang="es">Puesto final</div><div class="opp" data-lang="en">Final position</div>
+      <div class="sc g">4.º · 48 pts</div>
+    </div>
+    <div class="score-card">
+      <span class="res loss">PLAYOFFS</span>
+      <div class="opp" data-lang="es">Cuartos del Oeste vs. Colorado Springs</div><div class="opp" data-lang="en">West quarterfinal vs. Colorado Springs</div>
+      <div class="sc">1–1 · 4–5 pen.</div>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="inner">
+      <div class="lbl" data-lang="es">EN UNA LÍNEA</div>
+      <div class="lbl" data-lang="en">IN ONE LINE</div>
+      <p data-lang="es">La base ya demostró que puede llevar a Lexington a playoffs; para ir más lejos faltan un central zurdo, un lateral izquierdo, un extremo, un 9 de área y, si el medio lo pide, un generador de juego.</p>
+      <p data-lang="en">The core has already proven it can take Lexington to the playoffs; to go further, it needs a left-footed center back, a left back, a winger, a penalty-box 9 and, if the midfield calls for it, a playmaker.</p>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="tick"><div class="num">10</div><div class="lbl mono" data-lang="es">JUGADORES BASE</div><div class="lbl mono" data-lang="en">CORE PLAYERS</div></div>
+    <div class="tick"><div class="num">2</div><div class="lbl mono" data-lang="es">EN EL MEJOR XI DE LA USL</div><div class="lbl mono" data-lang="en">ON THE ALL-LEAGUE FIRST TEAM</div></div>
+    <div class="tick"><div class="num">16</div><div class="lbl mono" data-lang="es">OCASIONES CLARAS FERRI · 1.º</div><div class="lbl mono" data-lang="en">FERRI BIG CHANCES · 1ST</div></div>
+    <div class="tick"><div class="num">67%</div><div class="lbl mono" data-lang="es">DUELOS GANADOS BURKS</div><div class="lbl mono" data-lang="en">BURKS DUELS WON</div></div>
+    <div class="tick"><div class="num">13</div><div class="lbl mono" data-lang="es">GOLES GOODRUM</div><div class="lbl mono" data-lang="en">GOODRUM GOALS</div></div>
+    <div class="tick"><div class="num">5</div><div class="lbl mono" data-lang="es">PERFILES A FICHAR</div><div class="lbl mono" data-lang="en">PROFILES TO SIGN</div></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 01 THE CORE -->
+    <section class="moment" id="m1">
+      <div class="moment-head">
+        <div class="moment-num mono">01</div>
+        <h2 data-lang="es">La base: diez jugadores que ya demostraron</h2>
+        <h2 data-lang="en">The core: ten players who've already proven it</h2>
+      </div>
+      <div class="moment-meta">
+        <span data-lang="es">Temporada 2026 · Datos de StatsCrew y FotMob</span>
+        <span data-lang="en">2026 season · StatsCrew and FotMob data</span>
+      </div>
+      <div class="moment-body">
+        <p data-lang="es">Lexington no necesita una reconstrucción. Necesita continuidad en la columna que le dio identidad: arco, central, doble pivote, el que llega desde el medio y los tres de arriba. Esta es la base que yo mantendría, y no por nombre, sino por lo que dicen los números.</p>
+        <p data-lang="en">Lexington doesn't need a rebuild. It needs continuity in the spine that gave it an identity: goalkeeper, center back, double pivot, the midfielder who arrives and the front three. This is the core I'd keep, and not because of names, but because of what the numbers say.</p>
+
+        <div class="core-grid">
+          <div class="core-card"><span class="pos"><span data-lang="es">POR</span><span data-lang="en">GK</span></span><div class="nm">Oliver Semmle</div><div class="k">10</div><div class="kl"><span data-lang="es">Vallas invictas</span><span data-lang="en">Clean sheets</span></div></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">DFC</span><span data-lang="en">CB</span></span><div class="nm">Kendall Burks</div><div class="k">67%</div><div class="kl"><span data-lang="es">Duelos ganados</span><span data-lang="en">Duels won</span></div></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">LAT</span><span data-lang="en">FB</span></span><div class="nm">Jacob Greene</div><div class="k">86%</div><div class="kl"><span data-lang="es">Precisión de pase</span><span data-lang="en">Pass accuracy</span></div></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">LAT</span><span data-lang="en">FB</span></span><div class="nm">Xavier Zengue</div><div class="k">5G · 3A</div><div class="kl"><span data-lang="es">Siendo defensor</span><span data-lang="en">As a defender</span></div></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">MC</span><span data-lang="en">CM</span></span><div class="nm">Aaron Molloy</div><div class="k"><span data-lang="es">15,4</span><span data-lang="en">15.4</span></div><div class="kl"><span data-lang="es">Pases que rompen líneas /90</span><span data-lang="en">Line-breaking passes /90</span></div><span class="award"><span data-lang="es">MEJOR XI USL</span><span data-lang="en">ALL-LEAGUE XI</span></span></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">MC</span><span data-lang="en">CM</span></span><div class="nm">Blaine Ferri</div><div class="k">16</div><div class="kl"><span data-lang="es">Ocasiones claras · 1.º liga</span><span data-lang="en">Big chances · 1st in league</span></div><span class="award"><span data-lang="es">MEJOR XI USL</span><span data-lang="en">ALL-LEAGUE XI</span></span></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">MC</span><span data-lang="en">CM</span></span><div class="nm">Nick Firmino</div><div class="k">7G · 6A</div><div class="kl"><span data-lang="es">Participaciones en gol</span><span data-lang="en">Goal contributions</span></div></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">EXT</span><span data-lang="en">W</span></span><div class="nm">Marcus Epps</div><div class="k"><span data-lang="es">1,9</span><span data-lang="en">1.9</span></div><div class="kl"><span data-lang="es">Ocasiones creadas por partido</span><span data-lang="en">Chances created per game</span></div></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">DEL</span><span data-lang="en">ST</span></span><div class="nm">Phillip Goodrum</div><div class="k">13</div><div class="kl"><span data-lang="es">Goles · goleador del equipo</span><span data-lang="en">Goals · team top scorer</span></div></div>
+          <div class="core-card"><span class="pos"><span data-lang="es">MP</span><span data-lang="en">AM</span></span><div class="nm">Braudilio Rodrigues</div><div class="k">875'</div><div class="kl"><span data-lang="es">5G · 3A en esos minutos</span><span data-lang="en">5G · 3A in those minutes</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 GK + CB -->
+    <section class="moment" id="m2">
+      <div class="moment-head">
+        <div class="moment-num mono">02</div>
+        <h2 data-lang="es">Semmle y Burks: la seguridad de atrás</h2>
+        <h2 data-lang="en">Semmle and Burks: security at the back</h2>
+      </div>
+      <div class="moment-meta">
+        <span data-lang="es">Arco y zaga central</span>
+        <span data-lang="en">Goalkeeper and center back</span>
+      </div>
+      <div class="moment-body">
+        <p data-lang="es">Oliver Semmle jugó los 2.700 minutos de la temporada regular sin perderse uno solo. Dejó diez vallas invictas, un tercio de los partidos sin recibir gol, y no cometió ni un error que terminara en gol en todo el año. Esa continuidad es la que le permite a la línea de cuatro defender adelantada sin miedo.</p>
+        <p data-lang="en">Oliver Semmle played all 2,700 minutes of the regular season without missing one. He kept ten clean sheets, a third of the games without conceding, and didn't make a single error leading to a goal all year. That continuity is what lets the back four defend high without fear.</p>
+        <p data-lang="es">Delante de él, Kendall Burks es el central que gana. Ganó el 67 % de sus duelos y el 74,5 % de los aéreos, y en toda la temporada solo lo regatearon cuatro veces. Cuando el rival juega directo, el balón muere en él; cuando Lexington sale jugando, responde con un 85,6 % de precisión en el pase.</p>
+        <p data-lang="en">In front of him, Kendall Burks is the center back who wins. He won 67% of his duels and 74.5% in the air, and he was dribbled past only four times all season. When opponents go direct, the ball dies on him; when Lexington build from the back, he responds with 85.6% pass accuracy.</p>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 412 150" role="img" aria-label="Kendall Burks: duels, aerial duels and pass accuracy">
+            <g font-size="11" fill="#F5F1E9">
+              <text x="0" y="34" data-lang="es">Duelos ganados</text><text x="0" y="34" data-lang="en">Duels won</text>
+              <text x="0" y="74" data-lang="es">Aéreos ganados</text><text x="0" y="74" data-lang="en">Aerials won</text>
+              <text x="0" y="114" data-lang="es">Precisión de pase</text><text x="0" y="114" data-lang="en">Pass accuracy</text>
+            </g>
+            <g>
+              <rect x="110" y="22" width="250" height="16" rx="3" fill="#263029"/>
+              <rect class="bar" x="110" y="22" width="167.5" height="16" rx="3" fill="#3DDC5A"/>
+              <rect x="110" y="62" width="250" height="16" rx="3" fill="#263029"/>
+              <rect class="bar b2" x="110" y="62" width="186.25" height="16" rx="3" fill="#3DDC5A"/>
+              <rect x="110" y="102" width="250" height="16" rx="3" fill="#263029"/>
+              <rect class="bar b3" x="110" y="102" width="214" height="16" rx="3" fill="#3DDC5A"/>
+            </g>
+            <g font-size="12" fill="#3DDC5A" class="o">
+              <text class="o" x="366" y="34">67%</text>
+              <text class="o" x="366" y="74">74.5%</text>
+              <text class="o" x="366" y="114">85.6%</text>
+            </g>
+            <g font-size="7.5" fill="#8B948D">
+              <text x="110" y="142">0%</text><text x="347" y="142">100%</text>
+            </g>
+          </svg>
+          <div class="diagram-cap" data-lang="es">KENDALL BURKS · TEMPORADA 2026 · FOTMOB</div>
+          <div class="diagram-cap" data-lang="en">KENDALL BURKS · 2026 SEASON · FOTMOB</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><div class="title" data-lang="es">SEMMLE</div><div class="title" data-lang="en">SEMMLE</div>
+            <div class="row"><span data-lang="es">Minutos</span><span data-lang="en">Minutes</span><span class="v">2,700 / 2,700</span></div>
+            <div class="row"><span data-lang="es">Vallas invictas</span><span data-lang="en">Clean sheets</span><span class="v">10</span></div>
+            <div class="row"><span data-lang="es">Errores → gol</span><span data-lang="en">Errors → goal</span><span class="v">0</span></div></div>
+          <div class="stat-card"><div class="title" data-lang="es">BURKS</div><div class="title" data-lang="en">BURKS</div>
+            <div class="row"><span data-lang="es">Recuperaciones</span><span data-lang="en">Recoveries</span><span class="v">90</span></div>
+            <div class="row"><span data-lang="es">Despejes</span><span data-lang="en">Clearances</span><span class="v">147</span></div>
+            <div class="row"><span data-lang="es">Veces regateado</span><span data-lang="en">Dribbled past</span><span class="v">4</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 FULL-BACKS -->
+    <section class="moment" id="m3">
+      <div class="moment-head">
+        <div class="moment-num mono">03</div>
+        <h2 data-lang="es">Greene y Zengue: laterales que juegan en las dos áreas</h2>
+        <h2 data-lang="en">Greene and Zengue: full-backs at both ends</h2>
+      </div>
+      <div class="moment-meta">
+        <span data-lang="es">Bandas</span>
+        <span data-lang="en">Flanks</span>
+      </div>
+      <div class="moment-body">
+        <p data-lang="es">Jacob Greene fue titular en 26 de los 30 partidos con un 86 % de precisión en el pase y 88 recuperaciones: el lateral fiable que da salida limpia. Por la otra banda, Xavier Zengue sumó 52 entradas y 37 intercepciones y además aportó cinco goles y tres asistencias, una cifra de atacante para un defensor.</p>
+        <p data-lang="en">Jacob Greene started 26 of 30 games with 86% pass accuracy and 88 recoveries: the reliable full-back who gives clean build-up. On the other side, Xavier Zengue made 52 tackles and 37 interceptions and still added five goals and three assists, an attacker's output from a defender.</p>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="title">GREENE</div>
+            <div class="row"><span data-lang="es">Titularidades</span><span data-lang="en">Starts</span><span class="v">26 / 30</span></div>
+            <div class="row"><span data-lang="es">Precisión de pase</span><span data-lang="en">Pass accuracy</span><span class="v">86.2%</span></div>
+            <div class="row"><span data-lang="es">Recuperaciones</span><span data-lang="en">Recoveries</span><span class="v">88</span></div></div>
+          <div class="stat-card"><div class="title">ZENGUE</div>
+            <div class="row"><span data-lang="es">Goles · asist.</span><span data-lang="en">Goals · assists</span><span class="v">5 · 3</span></div>
+            <div class="row"><span data-lang="es">Entradas</span><span data-lang="en">Tackles</span><span class="v">52</span></div>
+            <div class="row"><span data-lang="es">Intercepciones</span><span data-lang="en">Interceptions</span><span class="v">37</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 MIDFIELD -->
+    <section class="moment" id="m4">
+      <div class="moment-head">
+        <div class="moment-num mono">04</div>
+        <h2 data-lang="es">El medio: dos en el Mejor XI de la liga</h2>
+        <h2 data-lang="en">The midfield: two on the All-League First Team</h2>
+      </div>
+      <div class="moment-meta">
+        <span data-lang="es">Doble pivote y llegada</span>
+        <span data-lang="en">Double pivot and late runs</span>
+      </div>
+      <div class="moment-body">
+        <p data-lang="es">El medio es el corazón de este equipo, y la liga lo reconoció: Aaron Molloy y Blaine Ferri fueron elegidos en el Mejor XI de la USL Championship 2026. No son dos mediocampistas iguales, y por eso funcionan juntos.</p>
+        <p data-lang="en">The midfield is the heart of this team, and the league recognized it: Aaron Molloy and Blaine Ferri were both named to the 2026 USL Championship All-League First Team. They aren't the same kind of midfielder, and that's why they work together.</p>
+        <p data-lang="es"><strong>Molloy ordena.</strong> Completó 1.701 pases con un 86 % de precisión y fue tercero de la liga en pases que rompen líneas (15,4 por partido) y cuarto en balones largos precisos (6,7 por partido). Sin balón, 183 recuperaciones. <strong>Ferri decide.</strong> Pasó con un 88 % de precisión, creó 74 ocasiones (2.º de la liga) y 16 ocasiones claras, más que nadie en la USL; sus nueve asistencias son la cifra más alta entre los mediocampistas de la liga.</p>
+        <p data-lang="en"><strong>Molloy sets the tempo.</strong> He completed 1,701 passes at 86% accuracy, ranked third in the league in line-breaking passes (15.4 per game) and fourth in accurate long balls (6.7 per game). Without the ball, 183 recoveries. <strong>Ferri makes the difference.</strong> He passed at 88% accuracy, created 74 chances (2nd in the league) and 16 big chances, more than anyone in the USL; his nine assists are the most of any midfielder in the league.</p>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 412 170" role="img" aria-label="Molloy and Ferri season comparison">
+            <g font-size="11" fill="#F5F1E9">
+              <text x="0" y="30" data-lang="es">Precisión de pase</text><text x="0" y="30" data-lang="en">Pass accuracy</text>
+              <text x="0" y="90" data-lang="es">Balones largos precisos</text><text x="0" y="90" data-lang="en">Long-ball accuracy</text>
+            </g>
+            <g font-size="10" fill="#8B948D">
+              <text x="0" y="48">MOLLOY</text><text x="0" y="62">FERRI</text>
+              <text x="0" y="108">MOLLOY</text><text x="0" y="122">FERRI</text>
+            </g>
+            <rect x="110" y="40" width="250" height="10" rx="2" fill="#263029"/>
+            <rect class="bar" x="110" y="40" width="215.5" height="10" rx="2" fill="#F5F1E9"/>
+            <rect x="110" y="54" width="250" height="10" rx="2" fill="#263029"/>
+            <rect class="bar b2" x="110" y="54" width="220.25" height="10" rx="2" fill="#3DDC5A"/>
+            <rect x="110" y="100" width="250" height="10" rx="2" fill="#263029"/>
+            <rect class="bar b3" x="110" y="100" width="156" height="10" rx="2" fill="#F5F1E9"/>
+            <rect x="110" y="114" width="250" height="10" rx="2" fill="#263029"/>
+            <rect class="bar b4" x="110" y="114" width="157" height="10" rx="2" fill="#3DDC5A"/>
+            <g font-size="12" class="o">
+              <text class="o" x="366" y="49" fill="#F5F1E9">86.2%</text>
+              <text class="o" x="366" y="63" fill="#3DDC5A">88.1%</text>
+              <text class="o" x="366" y="109" fill="#F5F1E9">62.4%</text>
+              <text class="o" x="366" y="123" fill="#3DDC5A">62.8%</text>
+            </g>
+            <g font-size="7.5" fill="#8B948D"><text x="110" y="150">0%</text><text x="347" y="150">100%</text></g>
+          </svg>
+          <div class="legend"><span><i style="background:#F5F1E9"></i>Molloy</span><span><i class="lsc"></i>Ferri</span></div>
+          <div class="diagram-cap" data-lang="es">MOLLOY VS. FERRI · TEMPORADA 2026 · FOTMOB</div>
+          <div class="diagram-cap" data-lang="en">MOLLOY VS. FERRI · 2026 SEASON · FOTMOB</div>
+        </div>
+
+        <p data-lang="es">Y entre los dos aparece Nick Firmino, el que llega: siete goles, seis asistencias y nueve ocasiones claras creadas. Trece participaciones directas en gol desde el medio.</p>
+        <p data-lang="en">And between them comes Nick Firmino, the one who arrives: seven goals, six assists and nine big chances created. Thirteen direct goal contributions from midfield.</p>
+
+        <div class="callout">
+          <div class="lbl mono" data-lang="es">DATO</div>
+          <div class="lbl mono" data-lang="en">STAT NOTE</div>
+          <p data-lang="es">Ferri fue el jugador que más ocasiones claras creó en toda la USL Championship 2026: 16.</p>
+          <p data-lang="en">Ferri created more big chances than any other player in the 2026 USL Championship: 16.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 ATTACK -->
+    <section class="moment" id="m5">
+      <div class="moment-head">
+        <div class="moment-num mono">05</div>
+        <h2 data-lang="es">El ataque: desequilibrio, gol y minutos que rinden</h2>
+        <h2 data-lang="en">The attack: one-on-ones, goals and minutes that count</h2>
+      </div>
+      <div class="moment-meta">
+        <span data-lang="es">Epps · Goodrum · Braudilio</span>
+        <span data-lang="en">Epps · Goodrum · Braudilio</span>
+      </div>
+      <div class="moment-body">
+        <p data-lang="es">Marcus Epps fue titular en todos los partidos. Creó 59 ocasiones, casi dos por partido, completó 1,7 regates por partido ganando el uno contra uno y tocó 148 balones dentro del área rival. A eso le suma siete goles y cinco asistencias.</p>
+        <p data-lang="en">Marcus Epps started every game. He created 59 chances, almost two per game, completed 1.7 successful dribbles per game winning his one-on-ones, and had 148 touches in the opposition box. On top of that, seven goals and five assists.</p>
+        <p data-lang="es">Phillip Goodrum fue el goleador del equipo con 13 y el punto de apoyo del juego directo. Y Braudilio, con solo 875 minutos, hizo cinco goles y dio tres asistencias: una participación en gol cada 110 minutos, el mejor promedio entre los jugadores con más de 500 minutos.</p>
+        <p data-lang="en">Phillip Goodrum was the team's top scorer with 13 and the reference point for the direct game. And Braudilio, in just 875 minutes, scored five and set up three: a goal contribution every 110 minutes, the best rate among players with more than 500 minutes.</p>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="title">EPPS</div>
+            <div class="row"><span data-lang="es">Ocasiones creadas</span><span data-lang="en">Chances created</span><span class="v">59</span></div>
+            <div class="row"><span data-lang="es">Ocasiones claras</span><span data-lang="en">Big chances</span><span class="v">14</span></div>
+            <div class="row"><span data-lang="es">Regates exitosos</span><span data-lang="en">Successful dribbles</span><span class="v">52</span></div>
+            <div class="row"><span data-lang="es">Toques área rival</span><span data-lang="en">Opp. box touches</span><span class="v">148</span></div></div>
+          <div class="stat-card"><div class="title">GOODRUM</div>
+            <div class="row"><span data-lang="es">Goles</span><span data-lang="en">Goals</span><span class="v">13</span></div>
+            <div class="row"><span data-lang="es">Titularidades</span><span data-lang="en">Starts</span><span class="v">28 / 30</span></div></div>
+          <div class="stat-card"><div class="title">BRAUDILIO</div>
+            <div class="row"><span data-lang="es">Minutos</span><span data-lang="en">Minutes</span><span class="v">875</span></div>
+            <div class="row"><span data-lang="es">Goles · asist.</span><span data-lang="en">Goals · assists</span><span class="v">5 · 3</span></div>
+            <div class="row"><span data-lang="es">Min. por G+A</span><span data-lang="en">Min. per G+A</span><span class="v">≈110</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 SIGNINGS -->
+    <section class="moment" id="m6">
+      <div class="moment-head">
+        <div class="moment-num mono">06</div>
+        <h2 data-lang="es">Los 5 perfiles a fichar</h2>
+        <h2 data-lang="en">The 5 profiles to sign</h2>
+      </div>
+      <div class="moment-meta">
+        <span data-lang="es">Huecos de la plantilla 2027</span>
+        <span data-lang="en">2027 roster gaps</span>
+      </div>
+      <div class="moment-body">
+        <p data-lang="es">La base ya llevó a Lexington a playoffs. Para llegar más lejos, la plantilla necesita cinco perfiles concretos. No son nombres: son funciones que hoy no están cubiertas o que dependen de un solo jugador.</p>
+        <p data-lang="en">The core already took Lexington to the playoffs. To go further, the roster needs five specific profiles. They aren't names: they're roles that aren't covered today or that depend on a single player.</p>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 400 240" role="img" aria-label="Pitch with the five positions to sign">
+            <rect x="0" y="0" width="400" height="240" fill="#131A14"/>
+            <g stroke="#F5F1E9" stroke-opacity=".45" stroke-width="1.2" fill="none">
+              <rect x="4" y="4" width="392" height="232"/>
+              <line x1="200" y1="4" x2="200" y2="236"/>
+              <circle cx="200" cy="120" r="34"/>
+              <rect x="334" y="51.5" width="62" height="137"/>
+              <rect x="376" y="88.75" width="20" height="62.5"/>
+              <rect x="4" y="51.5" width="62" height="137"/>
+              <rect x="4" y="88.75" width="20" height="62.5"/>
+              <path d="M334 95 A 26 26 0 0 0 334 145"/>
+              <path d="M66 95 A 26 26 0 0 1 66 145"/>
+            </g>
+            <circle cx="200" cy="120" r="1.8" fill="#F5F1E9" fill-opacity=".45"/>
+            <circle cx="355" cy="120" r="1.6" fill="#F5F1E9" fill-opacity=".45"/>
+            <circle cx="45" cy="120" r="1.6" fill="#F5F1E9" fill-opacity=".45"/>
+            <path class="draw" pathLength="1" d="M180 228 L110 228" stroke="#3DDC5A" stroke-width="1.6" fill="none"/>
+            <path class="pop" d="M110 228 l7 -3.5 m-7 3.5 l7 3.5" stroke="#3DDC5A" stroke-width="1.6" fill="none"/>
+            <text x="186" y="231" font-size="9" fill="#3DDC5A" data-lang="es">ATAQUE LSC</text>
+            <text x="186" y="231" font-size="9" fill="#3DDC5A" data-lang="en">LSC ATTACK</text>
+            <g class="pop">
+              <g transform="translate(300 152)"><circle r="14" fill="#0B0F0C" stroke="#3DDC5A" stroke-width="2" stroke-dasharray="4 3"/><text class="o" text-anchor="middle" y="4" font-size="10" fill="#3DDC5A">1</text></g>
+              <g transform="translate(282 214)"><circle r="14" fill="#0B0F0C" stroke="#3DDC5A" stroke-width="2" stroke-dasharray="4 3"/><text class="o" text-anchor="middle" y="4" font-size="10" fill="#3DDC5A">2</text></g>
+              <g transform="translate(244 112)"><circle r="14" fill="#0B0F0C" stroke="#F5F1E9" stroke-width="2" stroke-dasharray="4 3"/><text class="o" text-anchor="middle" y="4" font-size="10" fill="#F5F1E9">3</text></g>
+            </g>
+            <g class="pop p2">
+              <g transform="translate(118 34)"><circle r="14" fill="#0B0F0C" stroke="#3DDC5A" stroke-width="2" stroke-dasharray="4 3"/><text class="o" text-anchor="middle" y="4" font-size="10" fill="#3DDC5A">4</text></g>
+              <g transform="translate(92 120)"><circle r="14" fill="#0B0F0C" stroke="#3DDC5A" stroke-width="2" stroke-dasharray="4 3"/><text class="o" text-anchor="middle" y="4" font-size="10" fill="#3DDC5A">5</text></g>
+            </g>
+            <g font-size="9" fill="#8B948D">
+              <text x="300" y="132" text-anchor="middle" data-lang="es">DFC ZURDO</text><text x="300" y="132" text-anchor="middle" data-lang="en">LEFT CB</text>
+              <text x="248" y="218" text-anchor="end" data-lang="es">LI</text><text x="248" y="218" text-anchor="end" data-lang="en">LB</text>
+              <text x="244" y="92" text-anchor="middle" data-lang="es">MC GENERADOR</text><text x="244" y="92" text-anchor="middle" data-lang="en">PLAYMAKER</text>
+              <text x="140" y="37" data-lang="es">EXTREMO</text><text x="140" y="37" data-lang="en">WINGER</text>
+              <text x="92" y="148" text-anchor="middle" data-lang="es">9 DE ÁREA</text><text x="92" y="148" text-anchor="middle" data-lang="en">BOX 9</text>
+            </g>
+          </svg>
+          <div class="legend"><span><i class="lsc"></i><span data-lang="es">Prioridad</span><span data-lang="en">Priority</span></span><span><i class="ball"></i><span data-lang="es">Condicional</span><span data-lang="en">Conditional</span></span></div>
+          <div class="diagram-cap" data-lang="es">LOS 5 HUECOS · ARCO PROPIO A LA DERECHA, LSC ATACA HACIA LA IZQUIERDA</div>
+          <div class="diagram-cap" data-lang="en">THE 5 GAPS · OWN GOAL ON THE RIGHT, LSC ATTACKING LEFT</div>
+        </div>
+
+        <div class="profiles">
+          <div class="profile"><div class="n">1</div>
+            <h3 data-lang="es">Central zurdo, titular</h3><h3 data-lang="en">Left-footed center back, starter</h3>
+            <p data-lang="es">Listo para jugar desde el primer día, no para completar la plantilla. Un zurdo en el perfil izquierdo de la zaga abre mejores ángulos de pase hacia esa banda en la salida.</p>
+            <p data-lang="en">Ready to play from day one, not to fill the roster. A left-footer on the left side of the back line opens better passing angles to that flank in the build-up.</p>
+            <span class="tag" data-lang="es">Titular</span><span class="tag" data-lang="en">Starter</span></div>
+          <div class="profile"><div class="n">2</div>
+            <h3 data-lang="es">Lateral izquierdo</h3><h3 data-lang="en">Left back</h3>
+            <p data-lang="es">Preferiblemente zurdo, para rotar con Greene, que fue titular en 26 de los 30 partidos. Hace falta alguien que compita por el puesto y le dé descanso.</p>
+            <p data-lang="en">Preferably left-footed, to rotate with Greene, who started 26 of 30 games. We need someone to compete for the spot and give him rest.</p>
+            <span class="tag" data-lang="es">Rotación</span><span class="tag" data-lang="en">Rotation</span></div>
+          <div class="profile"><div class="n" style="background:var(--bone)">3</div>
+            <h3 data-lang="es">Mediocampista generador</h3><h3 data-lang="en">Playmaking midfielder</h3>
+            <p data-lang="es">Luís Felipe y Noble Okello tienen un perfil más defensivo que de generador de juego. Si Luís Felipe no llega recuperado y en nivel, o si Okello no convence, hace falta un mediocampista de primera línea con el perfil contrario: alguien que organice y haga avanzar el juego desde atrás.</p>
+            <p data-lang="en">Luís Felipe and Noble Okello are more defensive midfielders than playmakers. If Luís Felipe doesn't come back fit and in form, or if Okello doesn't convince, we need a deep-lying midfielder with the opposite profile: someone who organizes and moves the ball forward from deep.</p>
+            <span class="tag cond" data-lang="es">Condicional</span><span class="tag cond" data-lang="en">Conditional</span></div>
+          <div class="profile"><div class="n">4</div>
+            <h3 data-lang="es">Extremo</h3><h3 data-lang="en">Winger</h3>
+            <p data-lang="es">Epps fue titular en los 30 partidos y Malcolm Fry vuelve a New England al terminar su préstamo. Las bandas necesitan más piernas para que Epps no tenga que jugarlo todo.</p>
+            <p data-lang="en">Epps started all 30 games and Malcolm Fry returns to New England when his loan ends. The flanks need more legs so Epps doesn't have to play every minute.</p>
+            <span class="tag" data-lang="es">Rotación</span><span class="tag" data-lang="en">Rotation</span></div>
+          <div class="profile"><div class="n">5</div>
+            <h3 data-lang="es">Un 9 de área</h3><h3 data-lang="en">A penalty-box 9</h3>
+            <p data-lang="es">Un delantero con un perfil diferente al de Goodrum, más de área y de remate. Goodrum fue titular en 28 de 30 partidos y detrás de él no hubo una alternativa con muchos minutos; este perfil le da al entrenador otra forma de atacar.</p>
+            <p data-lang="en">A striker with a different profile from Goodrum, more of a box finisher. Goodrum started 28 of 30 games and there was no alternative behind him with real minutes; this profile gives the coach another way to attack.</p>
+            <span class="tag" data-lang="es">Rotación</span><span class="tag" data-lang="en">Rotation</span></div>
+        </div>
+
+        <div class="callout alert">
+          <div class="lbl mono" data-lang="es">NOTA</div>
+          <div class="lbl mono" data-lang="en">NOTE</div>
+          <p data-lang="es">Esta página es una opinión de Silas Vance basada en datos públicos. No representa decisiones del club.</p>
+          <p data-lang="en">This page is Silas Vance's opinion based on public data. It does not represent club decisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <div class="video-section">
+      <div class="lbl mono" data-lang="es">VIDEO DEL ANÁLISIS</div>
+      <div class="lbl mono" data-lang="en">ANALYSIS VIDEO</div>
+      <div class="video-links">
+        <div class="video-link-slot"><span class="platform">Instagram</span>[ Paste the Reel link here ]</div>
+        <div class="video-link-slot"><span class="platform">TikTok</span>[ Paste the TikTok link here ]</div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <span data-lang="es">FUENTES — </span><span data-lang="en">SOURCES — </span>
+      <a href="https://www.statscrew.com/minorsoccer/stats/t-US1LSC/y-2026" target="_blank" rel="noopener">StatsCrew (temporada regular / regular season)</a> ·
+      <a href="https://www.lexsporting.com/news/aaron-molloy-blaine-ferri-named-to-2026-usl-championship-all-league-first-team/" target="_blank" rel="noopener">Lexington SC · All-League First Team</a> ·
+      <a href="https://www.fotmob.com/" target="_blank" rel="noopener">FotMob</a> ·
+      <a href="https://www.revolutionsoccer.net/news/new-england-revolution-loan-malcolm-fry-to-lexington-sc" target="_blank" rel="noopener">New England Revolution · Fry</a><br>
+      <span data-lang="es">Goles, asistencias, titularidades y minutos: temporada regular (StatsCrew). Porcentajes, duelos, recuperaciones, regates y ocasiones: FotMob, temporada 2026 completa (incluye el partido de playoffs). Promedios por partido de Epps sobre 31 partidos.</span>
+      <span data-lang="en">Goals, assists, starts and minutes: regular season (StatsCrew). Percentages, duels, recoveries, dribbles and chances: FotMob, full 2026 season (includes the playoff match). Epps per-game averages over 31 games.</span>
+    </div>
+
+  </div>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <blockquote data-lang="es">Diez que ya <span class="accent">demostraron</span>. Cinco que <span class="accent">suman</span>.</blockquote>
+    <blockquote data-lang="en">Ten who've already <span class="accent">proven it</span>. Five who <span class="accent">add to it</span>.</blockquote>
+    <div class="byline" data-lang="es">— SILAS VANCE, ANÁLISIS TÁCTICO</div>
+    <div class="byline" data-lang="en">— SILAS VANCE, TACTICAL ANALYSIS</div>
+  </section>
+
+  <div class="foot-nav">
+    <a href="../../index.html#team-tactics"><span data-lang="es">← Todo Team Tactics</span><span data-lang="en">← All Team Tactics</span></a>
+    <a href="../../index.html">Home</a>
+  </div>
+
+  <div class="foot mono">SILAS VANCE — TEAM TACTICS · 2027 ROSTER · NOV 2026</div>
+
+</div>
+
+<script>
+(function() {
+  window.lscSetLang = function(lang) {
+    var root = document.getElementById('lsc-roster-2027');
+    root.classList.remove('lang-es', 'lang-en');
+    root.classList.add('lang-' + lang);
+    document.documentElement.lang = lang;
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  };
+
+  var moments = document.querySelectorAll('#lsc-roster-2027 .moment');
+  if (!('IntersectionObserver' in window)) {
+    moments.forEach(function(m) { m.classList.add('reveal'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('reveal');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  moments.forEach(function(m) { io.observe(m); });
+})();
+</script>
+<div class="sv-copyright" style="text-align:center;padding:18px 16px 26px;font:12px/1.5 'IBM Plex Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;color:rgba(245,241,233,.6);background:#0B0F0C;margin:0">© 2026 Alejandro Mena · Silas Vance — Todos los derechos reservados · All rights reserved.</div>
+</body>
+</html>
